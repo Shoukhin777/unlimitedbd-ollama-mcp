@@ -1,0 +1,23 @@
+{
+  "/api/version": {
+    "version": "demo"
+  },
+  "/api/tags": {
+    "models": [
+      {
+        "name": "demo:latest",
+        "size": 1000,
+        "digest": "synthetic-omitted"
+      }
+    ]
+  },
+  "/api/ps": {
+    "models": [
+      {
+        "name": "demo:latest",
+        "size": 1000,
+        "size_vram": 500
+      }
+    ]
+  }
+}

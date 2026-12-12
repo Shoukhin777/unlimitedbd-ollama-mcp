@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "name": "unlimitedbd-ollama-mcp",
+  "title": "UnlimitedBD Ollama MCP",
+  "summary": "Inspect installed and currently loaded Ollama models and server version through read-only MCP tools.",
+  "collection": "UnlimitedBD Labs",
+  "attribution": "Created and owned by Shoukhin.",
+  "license": "MIT",
+  "language": "Python",
+  "runtime": "Python 3.10+; MCP Python SDK 2.3.0",
+  "dependencies": [
+    "mcp==2.3.0"
+  ],
+  "interface": {
+    "kind": "mcp-stdio",
+    "example": "python server.py --fixture example-fixture.json",
+    "inputs": "Operator-selected Ollama root origin, optional reverse-proxy bearer token through OLLAMA_ACCESS_TOKEN, or synthetic API responses.",
+    "outputs": "Version, installed model name/size inventory, and running model name/size/VRAM observations.",
+    "limitations": "Only GET /api/version, /api/tags and /api/ps. No prompts, generation, model pulls, model deletion, model loading or arbitrary endpoints. Model names may reveal local inventory. Remote origins require valid HTTPS; default Ollama loopback endpoints may use HTTP. Does not claim live GPU utilization or model quality.",
+    "tools": [
+      {
+        "name": "read_ollama_version",
+        "description": "Read the Ollama version."
+      },
+      {
+        "name": "list_installed_models",
+        "description": "List model names and declared stored bytes."
+      },
+      {
+        "name": "list_running_models",
+        "description": "List currently loaded models and declared VRAM bytes."
+      }
+    ]
+  },
+  "source_files": [
+    "core.py",
+    "server.py"
+  ],
+  "test_files": [
+    "test_core.py",
+    "test_protocol.py"
+  ],
+  "test_command": "python -m unittest -v",
+  "topics": [
+    "mcp",
+    "ollama",
+    "local-ai",
+    "llm",
+    "model-monitoring",
+    "inference",
+    "python",
+    "unlimitedbd-labs",
+    "automation",
+    "open-source"
+  ],
+  "hashtags": [
+    "#Mcp",
+    "#Ollama",
+    "#LocalAi",
+    "#Llm",
+    "#ModelMonitoring",
+    "#Inference",
+    "#Python",
+    "#UnlimitedbdLabs",
+    "#Automation",
+    "#OpenSource"
+  ],
+  "docs": {
+    "readme": "README.md",
+    "llms": "llms.txt"
+  },
+  "discovery_text": "Inspect installed and currently loaded Ollama models and server version through read-only MCP tools. Inputs: Operator-selected Ollama root origin, optional reverse-proxy bearer token through OLLAMA_ACCESS_TOKEN, or synthetic API responses. Outputs: Version, installed model name/size inventory, and running model name/size/VRAM observations. Limits: Only GET /api/version, /api/tags and /api/ps. No prompts, generation, model pulls, model deletion, model loading or arbitrary endpoints. Model names may reveal local inventory. Remote origins require valid HTTPS; default Ollama loopback endpoints may use HTTP. Does not claim live GPU utilization or model quality.",
+  "bundled_original_sources": [],
+  "metadata_format": "Custom discovery metadata; not execution authorization."
+}

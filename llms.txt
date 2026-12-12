@@ -1,0 +1,18 @@
+# UnlimitedBD Ollama MCP
+
+> Inspect installed and currently loaded Ollama models and server version through read-only MCP tools.
+
+Created and owned by Shoukhin.
+
+- [README](README.md)
+- [Metadata](project-metadata.json)
+- [MCP server](server.py)
+- [Core](core.py)
+- [Fixture](example-fixture.json)
+- [Core tests](test_core.py)
+- [Protocol tests](test_protocol.py)
+- [License](LICENSE)
+
+Inputs: Operator-selected Ollama root origin, optional reverse-proxy bearer token through OLLAMA_ACCESS_TOKEN, or synthetic API responses.
+Outputs: Version, installed model name/size inventory, and running model name/size/VRAM observations.
+Limits: Only GET /api/version, /api/tags and /api/ps. No prompts, generation, model pulls, model deletion, model loading or arbitrary endpoints. Model names may reveal local inventory. Remote origins require valid HTTPS; default Ollama loopback endpoints may use HTTP. Does not claim live GPU utilization or model quality.
